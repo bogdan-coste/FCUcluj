@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Cluj · Smart Match Insights</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg:      #0a0a0a;
+            --surface: #111111;
+            --raised:  #161616;
+            --border:  #242424;
+            --border2: #2e2e2e;
+            --muted:   #555555;
+            --mid:     #888888;
+            --text:    #e8e6e0;
+            --blue:    #3a6fd8;
+            --green:   #2d9e5a;
+            --amber:   #d97c14;
+            --red:     #d84040;
+            --cyan:    #5dc8f5;
+            --sans:    'Space Grotesk', sans-serif;
+            --mono:    'JetBrains Mono', monospace;
+        }
+        html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+        #root { height: 100vh; display: flex; flex-direction: column; }
+        .app-content { flex: 1; overflow-y: auto; background: var(--surface); }
+        .app-content::-webkit-scrollbar { width: 4px; }
+        .app-content::-webkit-scrollbar-track { background: var(--bg); }
+        .app-content::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+        @media print {
+            .app-content { overflow: visible; height: auto; }
+            #root { height: auto; overflow: visible; }
+        }
+
+        .screen-fade { animation: fadeIn .18s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        tbody tr:hover td { background: rgba(58,111,216,.05) !important; }
+        button:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="module" src="src/main.jsx"></script>
+</body>
+</html>

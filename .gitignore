@@ -1,0 +1,41 @@
+# --- OS & IDEs ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+
+# --- AI MODELS (CRITIC: 4.7GB+) ---
+# Ignorăm folderul unde stochează Ollama modelele pe mașina ta
+models/
+ollama/
+
+# --- BACKEND (Java/Maven) ---
+**/target/
+**/*.class
+**/bin/
+**/.mvn/wrapper/maven-wrapper.jar
+# Nu urcăm setările care pot conține parole de DB
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-local.properties
+
+# --- FRONTEND (Node/React) ---
+**/node_modules/
+**/dist/
+**/build/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+# Nu urcăm variabilele de mediu
+.env
+.env.local
+
+# --- DOCKER DATA ---
+# Dacă Docker creează foldere pentru persistența bazei de date
+pgdata/
+postgres-data/
+
+# --- GENERAL ---
+*.bak
+*.tmp
